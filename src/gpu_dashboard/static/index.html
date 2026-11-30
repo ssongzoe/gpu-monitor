@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFF9E5">
+    <title>GPU 사용 현황</title>
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23F4D775'/%3E%3Crect x='10' y='10' width='20' height='20' rx='5' fill='%23FFF'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+
+<body>
+    <main class="dashboard">
+
+        <header class="header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round">
+                        <rect x="5" y="5" width="14" height="14" rx="3"/>
+                        <rect x="9" y="9" width="6" height="6" rx="1"/>
+                        <path d="M9 2v3M15 2v3M9 19v3M15 19v3
+                                 M2 9h3M2 15h3M19 9h3M19 15h3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>GPU 사용 현황</h1>
+                    <p id="updated-at">정보 수집 중</p>
+                </div>
+            </div>
+
+            <div id="live-status" class="live-status waiting">
+                <span class="dot"></span>
+                <span id="live-text">연결 중</span>
+            </div>
+        </header>
+
+        <section class="summary">
+            <div class="summary-card total">
+                <span class="summary-label">전체</span>
+                <strong id="total-count">—</strong>
+                <span class="summary-unit">GPU</span>
+            </div>
+
+            <div class="summary-card active">
+                <span class="summary-label">사용·할당</span>
+                <strong id="active-count">—</strong>
+                <span class="summary-unit">GPU</span>
+            </div>
+
+            <div class="summary-card idle">
+                <span class="summary-label">가능·미할당</span>
+                <strong id="idle-count">—</strong>
+                <span class="summary-unit">GPU</span>
+            </div>
+        </section>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+
+        <div id="gpu-list">
+            <div class="empty-state">GPU 정보를 불러오는 중입니다.</div>
+        </div>
+
+        <footer>
+            <span class="footer-dot"></span>
+            <span id="poll-text">10초마다 자동 갱신</span>
+        </footer>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,790 @@
+:root {
+    --background: #FFF9E5;
+    --card: #FFFFFF;
+    --text: #34342E;
+    --muted: #77776E;
+    --green: #65B891;
+    --green-dark: #347C57;
+    --green-light: #E5F4E9;
+    --yellow: #F4D775;
+    --yellow-light: #FFF1BC;
+    --red: #C56868;
+    --border: #EEEDE5;
+    --track: #F0F1EB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Pretendard, "Noto Sans KR",
+                 -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dashboard {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 32px 20px 20px;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: var(--yellow);
+    display: grid;
+    place-items: center;
+}
+
+.brand-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+h1 {
+    font-size: 23px;
+    letter-spacing: -1px;
+    margin: 0 0 5px;
+}
+
+#updated-at {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+.live-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: var(--green-light);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.live-status.waiting,
+.live-status.offline {
+    background: #F9E9DB;
+    color: #946333;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Summary */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.summary-card {
+    min-width: 0;
+    background: var(--card);
+    border: 1px solid rgba(0, 0, 0, 0.025);
+    border-radius: 22px;
+    padding: 18px 14px;
+}
+
+.summary-card.total {
+    background: var(--yellow-light);
+}
+
+.summary-card.active {
+    background: var(--green-light);
+}
+
+.summary-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.summary-card strong {
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.summary-unit {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.summary-card.active strong {
+    color: var(--green-dark);
+}
+
+/* GPU groups */
+
+.gpu-section {
+    margin-bottom: 28px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+    margin: 0;
+    letter-spacing: -0.4px;
+}
+
+.section-count {
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    font-size: 12px;
+    padding: 4px 10px;
+}
+
+.gpu-card {
+    background: var(--card);
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    border-radius: 20px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.gpu-card summary {
+    padding: 18px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.gpu-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.gpu-card summary:focus-visible {
+    outline: 2px solid var(--green-dark);
+    outline-offset: -3px;
+    border-radius: 20px;
+}
+
+.gpu-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.gpu-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+}
+
+.gpu-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.gpu-title {
+    flex: 1;
+    min-width: 0;
+}
+
+.gpu-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.3px;
+}
+
+.server-name {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.gpu-index {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.chevron {
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: rotate(45deg);
+    margin: 0 3px 4px 4px;
+}
+
+.gpu-card[open] .chevron {
+    transform: rotate(225deg);
+    margin-top: 8px;
+}
+
+.workspace {
+    background: #F7F8F4;
+    color: #5D665D;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-family: monospace;
+    overflow-wrap: anywhere;
+    margin-top: 14px;
+}
+
+.workspace + .workspace {
+    margin-top: 6px;
+}
+
+.metrics {
+    display: grid;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.metric {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 48px;
+    align-items: center;
+    gap: 10px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.metric-value {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.progress-track {
+    height: 8px;
+    background: var(--track);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 999px;
+}
+
+.progress-fill.memory {
+    background: #A4CE9E;
+}
+
+.process-caption {
+    color: var(--muted);
+    font-size: 11px;
+    margin: 12px 0 0;
+}
+
+/* Idle and occupied */
+
+.gpu-card.idle .gpu-icon {
+    color: #85877F;
+    background: #F1F2EC;
+}
+
+.gpu-card.idle summary {
+    padding: 13px 16px;
+}
+
+.gpu-card.occupied .gpu-icon {
+    color: #97701C;
+    background: #FFF0BD;
+}
+
+.gpu-card.occupied .progress-fill {
+    background: var(--yellow);
+}
+
+.gpu-card.unknown .gpu-icon {
+    color: var(--red);
+    background: #FBECEC;
+}
+
+/* Expanded details */
+
+.gpu-details {
+    padding: 16px 18px 20px;
+    border-top: 1px solid var(--border);
+    background: #FEFEFC;
+}
+
+.detail-row {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 12px;
+    font-size: 12px;
+    padding: 7px 0;
+}
+
+.detail-label {
+    color: var(--muted);
+}
+
+.detail-value {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.process-list-title {
+    font-size: 13px;
+    margin: 18px 0 10px;
+}
+
+.process-card {
+    padding: 13px;
+    background: #F5F6F1;
+    border-radius: 13px;
+    margin-top: 8px;
+}
+
+.process-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    margin-bottom: 8px;
+}
+
+.full-path {
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #5D665D;
+    overflow-wrap: anywhere;
+    margin: 8px 0 0;
+}
+
+/* Messages */
+
+.notice {
+    background: #FFF0D4;
+    border: 1px solid #E9D7AD;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 24px 12px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 16px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.server-error {
+    background: #FFF;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    color: var(--red);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 30px 0 12px;
+}
+
+.footer-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+@media (max-width: 400px) {
+    .dashboard {
+        padding: 22px 14px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .summary-card {
+        padding: 15px 11px;
+    }
+
+    .summary-card strong {
+        font-size: 30px;
+    }
+
+    .gpu-card summary {
+        padding: 15px;
+    }
+}
+
+
+/* Slurm GPU group */
+
+.slurm-badge {
+    background: #FFF1BC;
+    color: #927020;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 5px 9px;
+    white-space: nowrap;
+}
+
+.slurm-card .progress-fill {
+    background: #E7BE58;
+}
+
+.slurm-card .gpu-icon {
+    background: #FFF1BC;
+    color: #927020;
+}
+
+.slurm-job-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #77776E;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* GPU model color themes */
+
+/* H100 - Sage Green */
+
+.gpu-card.h100.active .gpu-icon {
+    background: #E5F4E9;
+    color: #347C57;
+}
+
+.gpu-card.h100.active .progress-fill {
+    background: #65B891;
+}
+
+.gpu-card.h100.active .progress-fill.memory {
+    background: #A4CE9E;
+}
+
+.gpu-card.h100.active .workspace {
+    background: #F0F7EF;
+    color: #4E7957;
+}
+
+
+/* RTX 6000 - Pastel Blue */
+
+.gpu-card.rtx6000.active .gpu-icon {
+    background: #E3EFFF;
+    color: #4C79B8;
+}
+
+.gpu-card.rtx6000.active .progress-fill {
+    background: #729FE5;
+}
+
+.gpu-card.rtx6000.active .progress-fill.memory {
+    background: #A7C7F2;
+}
+
+.gpu-card.rtx6000.active .workspace {
+    background: #F0F5FD;
+    color: #53749D;
+}
+
+.gpu-card.rtx6000.active .process-card {
+    background: #F0F5FD;
+}
+
+
+/* A100 - Butter Yellow */
+
+.slurm-card.active .workspace {
+    background: #FFFAE8;
+    color: #927020;
+}
+
+.slurm-card.active .process-card {
+    background: #FFFAE8;
+}
+
+
+/* ===== Detail toggle button ===== */
+
+.detail-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 8px;
+
+    padding: 9px 12px;
+    min-height: 34px;
+
+    background: #F0F1EB;
+    color: #66695F;
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transition: background 0.15s ease;
+}
+
+.detail-toggle .chevron {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-color: currentColor;
+    margin: 0 2px 4px 0;
+}
+
+.toggle-open {
+    display: none;
+}
+
+.gpu-card[open] .toggle-closed {
+    display: none;
+}
+
+.gpu-card[open] .toggle-open {
+    display: inline;
+}
+
+.gpu-card[open] .detail-toggle .chevron {
+    transform: rotate(225deg);
+    margin: 4px 2px 0 0;
+}
+
+/* H100 - Green */
+
+.gpu-card.h100.active .detail-toggle {
+    background: #E5F4E9;
+    color: #347C57;
+}
+
+/* RTX 6000 - Blue */
+
+.gpu-card.rtx6000.active .detail-toggle {
+    background: #E3EFFF;
+    color: #4C79B8;
+}
+
+/* A100 - Yellow */
+
+.slurm-card.active .detail-toggle {
+    background: #FFF1BC;
+    color: #927020;
+}
+
+/* Hover */
+
+.gpu-card summary:hover .detail-toggle {
+    filter: brightness(0.95);
+}
+
+/* Mobile */
+
+@media (max-width: 400px) {
+    .detail-toggle {
+        padding: 8px 9px;
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .gpu-heading {
+        gap: 8px;
+    }
+
+    .gpu-index {
+        font-size: 10px;
+    }
+
+    .gpu-name {
+        overflow-wrap: anywhere;
+    }
+}
+
+
+/* ===== H100 GPU group ===== */
+
+.h100-group > summary .gpu-icon {
+    background: #E5F4E9;
+    color: #347C57;
+}
+
+.h100-group > summary .detail-toggle {
+    background: #E5F4E9;
+    color: #347C57;
+}
+
+.h100-group > summary .progress-fill {
+    background: #65B891;
+}
+
+.group-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.group-count {
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.group-count.busy {
+    background: #E5F4E9;
+    color: #347C57;
+}
+
+.group-count.free {
+    background: #F1F2EC;
+    color: #77776E;
+}
+
+.group-count.unknown {
+    background: #FBECEC;
+    color: #C56868;
+}
+
+.group-details {
+    background: #F2F7F0;
+    padding: 14px;
+}
+
+.group-details > .process-list-title {
+    margin: 4px 4px 14px;
+}
+
+.group-details > .gpu-card:last-child {
+    margin-bottom: 0;
+}
+
+.group-note {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    padding: 0 8px;
+}
+
+/* Independent nested detail toggles */
+
+.gpu-card:not([open]) > summary .toggle-open {
+    display: none;
+}
+
+.gpu-card:not([open]) > summary .toggle-closed {
+    display: inline;
+}
+
+.gpu-card[open] > summary .toggle-open {
+    display: inline;
+}
+
+.gpu-card[open] > summary .toggle-closed {
+    display: none;
+}
+
+.gpu-card:not([open]) > summary .detail-toggle .chevron {
+    transform: rotate(45deg);
+    margin: 0 2px 4px 0;
+}
+
+.gpu-card[open] > summary .detail-toggle .chevron {
+    transform: rotate(225deg);
+    margin: 4px 2px 0 0;
+}
+
+
+/* RTX 5090 - Lavender Purple */
+.proxmox-card > summary .gpu-icon,
+.proxmox-card > summary .detail-toggle,
+.proxmox-card .group-count.busy {
+    background: #EEE7FA;
+    color: #7659A6;
+}
+.proxmox-card > summary .progress-fill {
+    background: #B5A0DF;
+}
+.proxmox-card .workspace,
+.proxmox-card .process-card {
+    background: #F5F0FC;
+    color: #7659A6;
+}
+.proxmox-card.unknown > summary .gpu-icon {
+    background: #FBECEC;
+    color: var(--red);
+}
+.proxmox-card.idle > summary .gpu-icon {
+    background: #F1F2EC;
+    color: #85877F;
+}

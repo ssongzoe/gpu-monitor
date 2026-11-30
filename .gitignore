@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Private configuration
+configs/servers.yaml
+configs/users.yaml
+*.pem
+*.key
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Proxmox credentials
+.env
+.env.*
+
+# Credentials and private configuration
+.env
+.env.*
+!.env.example
+configs/servers.yaml
+configs/certs/
+*.pem
+*.key
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
